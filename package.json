@@ -1,0 +1,9 @@
+{
+  "name": "sla-monitor",
+  "version": "1.0.0",
+  "description": "CLI tool that evaluates API latency and error telemetry against SLA degradation rules.",
+  "main": "alerts.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}
