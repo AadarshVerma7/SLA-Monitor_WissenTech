@@ -29,6 +29,18 @@ node --test
 
 ---
 
+## Project Flow
+
+```mermaid
+flowchart LR
+  CSV["telemetry.csv<br/>(Out-of-order rows OK)"] --> CLI["alerts.js<br/>(CLI Args · File I/O · Exit)"]
+  JSON["rules.json<br/>(Array of rule configs)"] --> CLI
+  CLI --> EVAL["evaluator.js<br/>1. parseTelemetry() + UTC Sort<br/>2. 4 Independent Rule Evaluators<br/>3. Gap & Float Precision Checks<br/>4. Sort by date, then rule id"]
+  EVAL --> OUT["stdout<br/>(1 line per alert)"]
+```
+
+---
+
 ## How I Used the AI Assistant
 
 1. **Spec & Design:** Asked the assistant to extract all requirements, rule formulas, and edge cases from the build brief and recommend a stack suited for a one-command clean run (zero-dependency Node.js).
